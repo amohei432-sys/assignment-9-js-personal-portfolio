@@ -1,0 +1,171 @@
+
+/* ==============================
+   Custom CSS - Portfolio Website
+============================== */
+
+:root {
+    --color-primary: #2563eb;
+    --color-secondary: #0ea5e9;
+    --color-accent: #38bdf8;
+    --site-font: "Tajawal", sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--site-font);
+}
+
+/* Active Navbar Link */
+.nav-links a {
+    position: relative;
+    transition: 0.3s ease;
+}
+
+.nav-links a.active {
+    color: var(--color-primary) !important;
+    font-weight: 800;
+}
+
+.nav-links a.active::after {
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    right: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--color-primary);
+    border-radius: 10px;
+}
+
+/* Portfolio Tabs */
+.portfolio-filter {
+    cursor: pointer;
+}
+
+.portfolio-filter.active {
+    background: linear-gradient(
+        to left,
+        var(--color-primary),
+        var(--color-secondary)
+    ) !important;
+    color: white !important;
+    border-color: transparent !important;
+}
+
+.portfolio-item {
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.portfolio-item.filter-hidden {
+    display: none !important;
+}
+
+/* Testimonials Carousel */
+#testimonials-carousel {
+    will-change: transform;
+    transition: transform 0.5s ease-in-out;
+}
+
+.testimonial-card {
+    box-sizing: border-box;
+}
+
+/* Carousel Indicators */
+.carousel-indicator.active {
+    background: var(--color-primary) !important;
+    width: 28px !important;
+    border-radius: 20px !important;
+}
+
+/* Settings Sidebar */
+#settings-sidebar {
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform 0.3s ease, visibility 0.3s;
+}
+
+#settings-sidebar.settings-open {
+    transform: translateX(0);
+    visibility: visible;
+}
+
+/* Settings Buttons */
+.font-option.active {
+    border-color: var(--color-primary) !important;
+    background-color: color-mix(in srgb, var(--color-primary) 8%, transparent);
+}
+
+.theme-color-option {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: 0.3s ease;
+}
+
+.theme-color-option.active {
+    border-color: currentColor;
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+    transform: scale(1.08);
+}
+
+/* Scroll To Top */
+#scroll-to-top.show {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Theme Transition */
+html,
+body {
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Sections */
+section[id] {
+    scroll-margin-top: 90px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .nav-links {
+        gap: 12px !important;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-links a {
+        font-size: 14px !important;
+    }
+
+    #settings-sidebar {
+        width: min(320px, 85vw);
+    }
+
+    #scroll-to-top {
+        left: 16px;
+        bottom: 16px;
+        width: 46px;
+        height: 46px;
+    }
+}
+
+/* شكل بسيط وهادي */
+body { background-image: none !important; background-color: #f8fafc; }
+html.dark body { background-color: #0b1526; }
+[class*="animate-"] { animation: none !important; }
+[class*="shadow"] { box-shadow: none !important; }
+[class*="blur-2xl"], [class*="blur-3xl"] { display: none !important; }
+
+/* ألوان الوضع الداكن: كحلي هادي */
+html.dark {
+    --color-slate-950: #08101f;
+    --color-slate-900: #0b1526;
+    --color-slate-800: #132238;
+    --color-slate-700: #1f3552;
+    --color-slate-600: #335174;
+    --color-slate-400: #9fb3cc;
+    --color-slate-300: #cbd9ea;
+}
